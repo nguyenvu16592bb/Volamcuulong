@@ -1,0 +1,392 @@
+{
+  "version": 1,
+  "name": "Tân Thủ Thôn",
+  "mapSize": 84,
+  "ground": "#65a30d",
+  "playerStart": {
+    "x": 0,
+    "z": 0
+  },
+  "updatedAt": 1796455713634,
+  "objects": [
+    {
+      "id": "obj_001",
+      "type": "gate",
+      "name": "Cổng làng",
+      "x": 0,
+      "z": 12.5,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "id": "obj_002",
+      "type": "gate",
+      "name": "Cổng làng",
+      "x": -14.5,
+      "z": 0,
+      "rotY": 1.5707963267948966,
+      "scale": 1
+    },
+    {
+      "id": "obj_003",
+      "type": "house_temple",
+      "name": "Võ quán / Đình",
+      "x": -11.5,
+      "z": -10.5,
+      "rotY": 0.35,
+      "scale": 1
+    },
+    {
+      "id": "obj_004",
+      "type": "house",
+      "name": "Nhà dân",
+      "x": 11.5,
+      "z": -10.5,
+      "rotY": -0.35,
+      "scale": 1
+    },
+    {
+      "id": "obj_005",
+      "type": "house",
+      "name": "Nhà dân",
+      "x": -11.5,
+      "z": 10.5,
+      "rotY": 2.75,
+      "scale": 1
+    },
+    {
+      "id": "obj_006",
+      "type": "house",
+      "name": "Nhà dân",
+      "x": 12.0,
+      "z": 9.5,
+      "rotY": -0.75,
+      "scale": 1
+    },
+    {
+      "id": "obj_007",
+      "type": "well",
+      "name": "Giếng làng",
+      "x": 6.8,
+      "z": -5.5,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "id": "obj_008",
+      "type": "stall",
+      "name": "Sạp hàng",
+      "x": -6.8,
+      "z": 5.8,
+      "rotY": 0.5,
+      "scale": 1
+    },
+    {
+      "id": "obj_009",
+      "type": "teleport",
+      "name": "Vòng dịch chuyển",
+      "x": 12.5,
+      "z": 0,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "id": "obj_010",
+      "type": "peach_tree",
+      "name": "Cây đào",
+      "x": -6.5,
+      "z": -5.5,
+      "rotY": 0,
+      "scale": 1.1
+    },
+    {
+      "id": "obj_011",
+      "type": "peach_tree",
+      "name": "Cây đào",
+      "x": 7.2,
+      "z": 5.2,
+      "rotY": 0,
+      "scale": 1.1
+    },
+    {
+      "id": "obj_012",
+      "type": "peach_tree",
+      "name": "Cây đào",
+      "x": -15.5,
+      "z": -6.5,
+      "rotY": 0,
+      "scale": 1.1
+    },
+    {
+      "id": "obj_013",
+      "type": "peach_tree",
+      "name": "Cây đào",
+      "x": 15.5,
+      "z": -5.5,
+      "rotY": 0,
+      "scale": 1.1
+    },
+    {
+      "id": "obj_014",
+      "type": "peach_tree",
+      "name": "Cây đào",
+      "x": -5.5,
+      "z": 14.5,
+      "rotY": 0,
+      "scale": 1.1
+    },
+    {
+      "id": "obj_015",
+      "type": "peach_tree",
+      "name": "Cây đào",
+      "x": 6.2,
+      "z": 14.5,
+      "rotY": 0,
+      "scale": 1.1
+    },
+    {
+      "id": "obj_016",
+      "type": "peach_tree",
+      "name": "Cây đào",
+      "x": -15.5,
+      "z": 14.5,
+      "rotY": 0,
+      "scale": 1.1
+    },
+    {
+      "id": "obj_017",
+      "type": "peach_tree",
+      "name": "Cây đào",
+      "x": 16.5,
+      "z": 13.5,
+      "rotY": 0,
+      "scale": 1.1
+    },
+    {
+      "id": "obj_018",
+      "type": "green_tree",
+      "name": "Cây xanh",
+      "x": -16.5,
+      "z": 6.5,
+      "rotY": 0,
+      "scale": 1.15
+    },
+    {
+      "id": "obj_019",
+      "type": "green_tree",
+      "name": "Cây xanh",
+      "x": 16.8,
+      "z": 4.5,
+      "rotY": 0,
+      "scale": 1.15
+    },
+    {
+      "id": "obj_020",
+      "type": "green_tree",
+      "name": "Cây xanh",
+      "x": -8.5,
+      "z": -16.5,
+      "rotY": 0,
+      "scale": 1.15
+    },
+    {
+      "id": "obj_021",
+      "type": "green_tree",
+      "name": "Cây xanh",
+      "x": 8.5,
+      "z": -16.5,
+      "rotY": 0,
+      "scale": 1.15
+    },
+    {
+      "id": "obj_022",
+      "type": "green_tree",
+      "name": "Cây xanh",
+      "x": -17.5,
+      "z": -14.5,
+      "rotY": 0,
+      "scale": 1.15
+    },
+    {
+      "id": "obj_023",
+      "type": "green_tree",
+      "name": "Cây xanh",
+      "x": 17.5,
+      "z": -14.5,
+      "rotY": 0,
+      "scale": 1.15
+    },
+    {
+      "id": "obj_024",
+      "type": "green_tree",
+      "name": "Cây xanh",
+      "x": 0,
+      "z": -17.5,
+      "rotY": 0,
+      "scale": 1.15
+    },
+    {
+      "id": "obj_025",
+      "type": "rock",
+      "name": "Đá",
+      "x": 4.8,
+      "z": 7.2,
+      "rotY": 0,
+      "scale": 1.0
+    },
+    {
+      "id": "obj_026",
+      "type": "rock",
+      "name": "Đá",
+      "x": -7.5,
+      "z": -2.5,
+      "rotY": 0,
+      "scale": 1.0
+    },
+    {
+      "id": "obj_027",
+      "type": "rock",
+      "name": "Đá",
+      "x": 9.2,
+      "z": -3.5,
+      "rotY": 0,
+      "scale": 1.0
+    },
+    {
+      "id": "obj_028",
+      "type": "rock",
+      "name": "Đá",
+      "x": -4.5,
+      "z": -9.5,
+      "rotY": 0,
+      "scale": 1.0
+    },
+    {
+      "id": "obj_029",
+      "type": "rock",
+      "name": "Đá",
+      "x": 10.5,
+      "z": 4.5,
+      "rotY": 0,
+      "scale": 1.0
+    },
+    {
+      "id": "obj_030",
+      "type": "npc_master",
+      "name": "NPC Phương Trượng",
+      "x": 0,
+      "z": -6,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "id": "obj_031",
+      "type": "player_start",
+      "name": "Điểm xuất hiện",
+      "x": 0,
+      "z": 0,
+      "rotY": 0,
+      "scale": 1
+    },
+    {
+      "id": "obj_032",
+      "type": "monster_wood",
+      "name": "Mộc Nhân (quái)",
+      "x": 3.4,
+      "z": 2.8,
+      "rotY": 0,
+      "scale": 1,
+      "hp": 380
+    },
+    {
+      "id": "obj_033",
+      "type": "monster",
+      "name": "Quái rừng (Dã Trư/Hồ Ly)",
+      "x": -3.6,
+      "z": 3.2,
+      "rotY": 0,
+      "scale": 1,
+      "hp": 250
+    },
+    {
+      "id": "obj_034",
+      "type": "monster",
+      "name": "Quái rừng (Dã Trư/Hồ Ly)",
+      "x": 3.8,
+      "z": -2.8,
+      "rotY": 0,
+      "scale": 1,
+      "hp": 250
+    },
+    {
+      "id": "obj_035",
+      "type": "monster_wood",
+      "name": "Mộc Nhân (quái)",
+      "x": -3.0,
+      "z": -3.6,
+      "rotY": 0,
+      "scale": 1,
+      "hp": 380
+    },
+    {
+      "id": "obj_036",
+      "type": "monster",
+      "name": "Quái rừng (Dã Trư/Hồ Ly)",
+      "x": 6.8,
+      "z": 1.5,
+      "rotY": 0,
+      "scale": 1,
+      "hp": 250
+    },
+    {
+      "id": "obj_037",
+      "type": "monster",
+      "name": "Quái rừng (Dã Trư/Hồ Ly)",
+      "x": -6.5,
+      "z": -1.8,
+      "rotY": 0,
+      "scale": 1,
+      "hp": 250
+    },
+    {
+      "id": "obj_038",
+      "type": "monster_wood",
+      "name": "Mộc Nhân (quái)",
+      "x": 1.8,
+      "z": 6.5,
+      "rotY": 0,
+      "scale": 1,
+      "hp": 380
+    },
+    {
+      "id": "obj_039",
+      "type": "monster",
+      "name": "Quái rừng (Dã Trư/Hồ Ly)",
+      "x": -2.0,
+      "z": -6.8,
+      "rotY": 0,
+      "scale": 1,
+      "hp": 250
+    },
+    {
+      "id": "obj_040",
+      "type": "monster",
+      "name": "Quái rừng (Dã Trư/Hồ Ly)",
+      "x": 9.0,
+      "z": 5.5,
+      "rotY": 0,
+      "scale": 1,
+      "hp": 250
+    },
+    {
+      "id": "obj_041",
+      "type": "monster_wood",
+      "name": "Mộc Nhân (quái)",
+      "x": -8.5,
+      "z": 6.2,
+      "rotY": 0,
+      "scale": 1,
+      "hp": 380
+    }
+  ]
+}
