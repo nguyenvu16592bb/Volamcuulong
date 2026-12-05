@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>WEB MAP STUDIO v2.0 — Unity Style Scene &amp; Map Viewport</title>
+<title>WEB MAP STUDIO v2.1 — Unity Style Scene &amp; Map Viewport</title>
 <!--
-  WEB MAP STUDIO v2.0 — SceneMap.html (Unity3D Style Scene Viewport)
+  WEB MAP STUDIO v2.1 — SceneMap.html (Unity3D Style Scene Viewport)
   Theo prompt New_Text_Document.txt: viewport ở giữa LỚN NHẤT, hai panel
   trái/phải THU NHỎ thành ray dọc (collapsed) mặc định, bấm để mở.
   Giữ nguyên map + kết nối 2 chiều với tan_thu_thon_3d_thieu_lam_vo_lam.html:
@@ -183,7 +183,7 @@ input[type=file]{display:none}
 <div id="app">
   <!-- ================= MENU BAR ================= -->
   <div id="menubar">
-    <div class="mtitle">WEB MAP <span>STUDIO</span> v2.0</div>
+    <div class="mtitle">WEB MAP <span>STUDIO</span> v2.1</div>
     <div class="mitem" data-menu="file">File</div>
     <div class="mitem" data-menu="edit">Edit</div>
     <div class="mitem" data-menu="assets">Assets</div>
@@ -239,7 +239,7 @@ input[type=file]{display:none}
     </div>
     <div class="menu-drop" id="menu-help">
       <button data-act="shortcuts">Keyboard Shortcuts…</button>
-      <button data-act="about">About WEB MAP STUDIO v2.0…</button>
+      <button data-act="about">About WEB MAP STUDIO v2.1…</button>
     </div>
   </div>
   <!-- ================= TOP TOOLBAR ================= -->
@@ -436,7 +436,7 @@ input[type=file]{display:none}
   <button data-ctx="delete">🗑 Delete (Del)</button>
 </div>
 <div id="help-dialog"><div class="card">
-  <h2>⌨️ Keyboard Shortcuts — WEB MAP STUDIO v2.0</h2>
+  <h2>⌨️ Keyboard Shortcuts — WEB MAP STUDIO v2.1</h2>
   <table>
     <tr><td>Q / W / E / R / T</td><td>Hand / Move / Rotate / Scale / Rect</td></tr>
     <tr><td>Ctrl+Z / Ctrl+Y</td><td>Undo / Redo</td></tr>
@@ -1199,7 +1199,7 @@ function doMenuAction(act){
     'maximize':()=>toggleMaximize(), 'reset-cam':()=>{ camTarget.set(0,0,0); camDist=34; camTheta=Math.PI/4; camPhi=0.95; updateCamera(); },
     'frame-all':()=>frameAll(),
     'shortcuts':()=>{ $('help-dialog').style.display='flex'; },
-    'about':()=>{ toast('WEB MAP STUDIO v2.0 — Unity Style Scene & Map Viewport • Three.js r128 • Tân Thủ Thôn'); clog('WEB MAP STUDIO v2.0 — Professional 3D Scene & Map Editor'); },
+    'about':()=>{ toast('WEB MAP STUDIO v2.1 — Unity Style Scene & Map Viewport • Three.js r128 • Tân Thủ Thôn'); clog('WEB MAP STUDIO v2.1 — Professional 3D Scene & Map Editor'); },
   };
   if(acts[act]) acts[act](); else clog('Menu chưa có hành động: '+act,'err');
 }
@@ -1554,7 +1554,7 @@ async function init(){
     }
   }
   buildStatic(); rebuildObjects(); updateModeBadge();
-  clog('WEB MAP STUDIO v2.0 — SceneMap sẵn sàng. Map: '+mapData.name+' ('+mapData.objects.length+' objects)','ok');
+  clog('WEB MAP STUDIO v2.1 — SceneMap sẵn sàng. Map: '+mapData.name+' ('+mapData.objects.length+' objects)','ok');
   clog('Layout v2: 2 panel thu gọn mặc định, viewport lớn nhất. Ctrl+1 Hierarchy, Ctrl+2 Inspector.');
   animate();
 }
