@@ -110,7 +110,7 @@ input,select{font-family:inherit}
 #view2d{position:absolute;inset:0;display:none;background:#16202b}
 #view2d canvas{width:100%;height:100%}
 /* Floating transform toolbar — Unity style, trên viewport */
-#float-tools{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:2px;background:rgba(37,37,37,.94);border:1px solid #111;border-radius:8px;padding:4px;z-index:8;box-shadow:0 4px 16px rgba(0,0,0,.5);max-width:calc(100% - 16px);flex-wrap:wrap;justify-content:center}
+#float-tools{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:2px;background:rgba(37,37,37,.94);border:1px solid #111;border-radius:8px;padding:4px;z-index:8;box-shadow:0 4px 16px rgba(0,0,0,.5);max-width:calc(100% - 120px);flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
 #float-tools button{border:1px solid transparent;background:transparent;border-radius:6px;padding:6px 8px;font-size:12px;font-weight:700;color:#ccc;white-space:nowrap}
 #float-tools button:hover{background:#3d3d3d;color:#fff}
 #float-tools button.on{background:#007acc;color:#fff}
@@ -118,7 +118,7 @@ input,select{font-family:inherit}
 #float-tools .snap-in{display:flex;align-items:center;gap:3px;font-size:11px;color:#aaa;padding:0 4px}
 #float-tools .snap-in input{width:46px;background:#1b1b1b;border:1px solid #555;color:#fff;border-radius:4px;padding:4px 5px;font-size:11.5px}
 /* View bar dưới floating toolbar */
-#view-bar{position:absolute;top:52px;left:50%;transform:translateX(-50%);display:flex;gap:2px;background:rgba(37,37,37,.88);border:1px solid #111;border-radius:7px;padding:3px;z-index:8;max-width:calc(100% - 16px);flex-wrap:wrap;justify-content:center}
+#view-bar{position:absolute;top:52px;left:50%;transform:translateX(-50%);display:flex;gap:2px;background:rgba(37,37,37,.88);border:1px solid #111;border-radius:7px;padding:3px;z-index:8;max-width:calc(100% - 16px);flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
 #view-bar button,#view-bar select{border:1px solid transparent;background:transparent;border-radius:5px;padding:5px 7px;font-size:11.5px;font-weight:700;color:#ccc}
 #view-bar button:hover,#view-bar select:hover{background:#3d3d3d;color:#fff}
 #view-bar button.on{background:#007acc;color:#fff}
@@ -132,6 +132,24 @@ input,select{font-family:inherit}
 #viewport-hint b{color:#fbbf24}
 #mode-badge{position:absolute;left:10px;top:8px;background:rgba(2,6,23,.75);border:1px solid #334155;border-radius:8px;padding:5px 9px;font-size:11px;color:#93c5fd;pointer-events:none;z-index:7;max-width:34%}
 #max-btn{position:absolute;right:10px;bottom:10px;z-index:8;background:rgba(37,37,37,.92);border:1px solid #555;color:#e0e0e0;border-radius:7px;padding:7px 10px;font-size:12px;font-weight:700}
+#vp-panel-btn{position:absolute;left:10px;bottom:10px;z-index:8;background:rgba(37,37,37,.92);border:1px solid #555;color:#e0e0e0;border-radius:7px;padding:7px 10px;font-size:12px;font-weight:700}
+#vp-panel{position:absolute;left:10px;top:48px;width:264px;max-height:calc(100% - 110px);overflow-y:auto;background:rgba(37,37,37,.97);border:1px solid #111;border-radius:10px;z-index:9;display:none;box-shadow:0 10px 30px rgba(0,0,0,.6);padding:10px 12px}
+#vp-panel h4{margin:0 0 8px;font-size:11px;letter-spacing:1px;color:#4fc3f7;display:flex;justify-content:space-between}
+#vp-panel-close{cursor:pointer;color:#9e9e9e}
+.vp-sec{border-top:1px solid #444;padding:9px 0}
+.vp-sec>b{display:block;font-size:12px;color:#fff;margin-bottom:6px}
+.vp-sec p{font-size:11px;color:#9e9e9e;line-height:1.5;margin:6px 0 0}
+.vp-row{display:flex;gap:5px;flex-wrap:wrap}
+.vp-row button{flex:1;background:#1b1b1b;border:1px solid #555;color:#e0e0e0;border-radius:5px;padding:6px 4px;font-size:11.5px;font-weight:700;min-width:52px}
+.vp-row button.on{background:#007acc;border-color:#0090f0;color:#fff}
+#vp-panel label{display:flex;align-items:center;gap:6px;font-size:12px;color:#ccc;margin:6px 0}
+#vp-panel label input[type=range]{flex:1}
+#vp-panel label span{min-width:36px;text-align:right;color:#4fc3f7;font-weight:700}
+#cam-preview{position:absolute;right:10px;bottom:52px;width:220px;height:124px;z-index:8;background:#000;border:1px solid #555;border-radius:8px;overflow:hidden;display:none}
+#cam-preview canvas{width:100%;height:100%}
+#cam-preview-label{position:absolute;left:0;top:0;background:rgba(0,0,0,.65);color:#fff;font-size:10.5px;padding:3px 7px;border-radius:0 0 6px 0;z-index:2}
+#vp-stats{position:absolute;left:10px;top:8px;z-index:7;background:rgba(0,0,0,.55);color:#86efac;font-size:11px;font-family:ui-monospace,Menlo,monospace;padding:4px 8px;border-radius:6px;display:none;pointer-events:none}
+#measure-label{position:absolute;z-index:8;background:rgba(2,6,23,.9);border:1px solid #f59e0b;color:#fde68a;font-size:12px;font-weight:700;padding:5px 9px;border-radius:7px;display:none;pointer-events:none;white-space:nowrap}
 /* ---------- Status bar ---------- */
 #statusbar{display:flex;gap:13px;align-items:center;background:#2d2d2d;border-top:1px solid #111;padding:5px 12px;font-size:11.5px;color:#9e9e9e;flex:none;flex-wrap:wrap}
 #statusbar b{color:#e0e0e0}
@@ -295,8 +313,54 @@ input[type=file]{display:none}
       </div>
       <div id="cam-gizmo" title="Bấm vào trục để đổi góc nhìn: X đỏ, Y xanh lá, Z xanh dương"><canvas id="gizmo-canvas" width="172" height="172"></canvas></div>
       <div id="gizmo-label">Persp • Iso<br><span id="gizmo-coord">X 0 · Z 0</span></div>
-      <div id="viewport-hint"><b>Chuột trái:</b> chọn • <b>Chuột phải kéo:</b> nhìn quanh • <b>Giữa kéo:</b> pan • <b>Lăn:</b> zoom • <b>Alt + kéo:</b> orbit • <b>F:</b> focus • <b>Double-click:</b> focus vật • <b>W/E/R:</b> gizmo</div>
+      <div id="viewport-hint"><b>Chuột trái:</b> chọn • <b>Chuột phải kéo:</b> nhìn quanh • <b>Giữa kéo:</b> pan • <b>Lăn:</b> zoom • <b>Alt + kéo:</b> orbit • <b>F:</b> focus • <b>Double-click:</b> focus vật • <b>W/E/R:</b> gizmo • <b>Shift+F:</b> bay (Fly)</div>
       <button id="max-btn" title="Maximize Viewport">⛶ Maximize</button>
+      <button id="vp-panel-btn" title="Viewport Settings — Split, Camera, Lighting, Overlays, Measure, Terrain">⚙ Viewport</button>
+      <div id="vp-panel">
+        <h4>🪟 VIEWPORT <span id="vp-panel-close">✕</span></h4>
+        <div class="vp-sec"><b>Split View</b>
+          <div class="vp-row"><button data-split="1" class="on">▣ 1 View</button><button data-split="2">▤ 2 Views</button><button data-split="4">▦ 4 Views</button></div>
+          <p>2 views: Persp + Top. 4 views: Persp / Top / Front / Right. Bấm vào 1 ô để chọn view đang điều khiển.</p>
+        </div>
+        <div class="vp-sec"><b>🎥 Camera</b>
+          <div class="vp-row"><button id="vp-fly">✈ Fly Mode (Shift+F)</button><button id="vp-lock">🔓 Lock View</button></div>
+          <label>Speed <input type="range" id="vp-speed" min="1" max="20" value="6"> <span id="vp-speed-v">6</span></label>
+          <label>FOV <input type="range" id="vp-fov" min="20" max="110" value="50"> <span id="vp-fov-v">50°</span></label>
+          <label><input type="checkbox" id="vp-maxplay"> Maximize on Play</label>
+        </div>
+        <div class="vp-sec"><b>💡 Lighting &amp; Sky</b>
+          <label>Sun angle <input type="range" id="vp-sun" min="0" max="360" value="45"> <span id="vp-sun-v">45°</span></label>
+          <label>Sun intensity <input type="range" id="vp-sun-i" min="0" max="2" step="0.1" value="1"> <span id="vp-sun-i-v">1.0</span></label>
+          <label>Fog <input type="range" id="vp-fog" min="0" max="0.02" step="0.001" value="0.004"> <span id="vp-fog-v">0.004</span></label>
+          <div class="vp-row"><button data-sky="day" class="on">☀️ Day</button><button data-sky="sunset">🌇 Sunset</button><button data-sky="night">🌙 Night</button><button data-sky="foggy">🌫 Foggy</button></div>
+          <label><input type="checkbox" id="vp-shadow" checked> Shadows</label>
+        </div>
+        <div class="vp-sec"><b>👁 Overlays</b>
+          <label><input type="checkbox" id="ov-labels"> Object Labels</label>
+          <label><input type="checkbox" id="ov-bounds"> Bounding Boxes</label>
+          <label><input type="checkbox" id="ov-collider"> Collider Gizmos</label>
+          <label><input type="checkbox" id="ov-axes" checked> World Axes</label>
+          <label><input type="checkbox" id="ov-outline" checked> Selection Outline</label>
+          <label><input type="checkbox" id="ov-stats"> In-Viewport Stats</label>
+        </div>
+        <div class="vp-sec"><b>📏 Measure</b>
+          <div class="vp-row"><button id="vp-measure">📏 Measure Tool</button><button id="vp-measure-clear">Clear</button></div>
+          <p id="vp-measure-out">Bấm Measure rồi bấm 2 điểm trên mặt đất để đo khoảng cách.</p>
+        </div>
+        <div class="vp-sec"><b>⛰️ Terrain Brush</b>
+          <div class="vp-row"><button data-brush="raise">▲ Raise</button><button data-brush="lower">▼ Lower</button><button data-brush="smooth">～ Smooth</button><button data-brush="flatten">▬ Flatten</button><button data-brush="off" class="on">✕ Off</button></div>
+          <label>Brush size <input type="range" id="vp-brush-size" min="1" max="10" value="4"> <span id="vp-brush-size-v">4m</span></label>
+          <label>Strength <input type="range" id="vp-brush-str" min="0.05" max="1" step="0.05" value="0.3"> <span id="vp-brush-str-v">0.3</span></label>
+          <p>Quét lên mặt đất để nâng/hạ địa hình. Độ cao lưu trong map.json (terrain), game chưa áp dụng — chỉ xem trong editor.</p>
+        </div>
+        <div class="vp-sec"><b>🎨 Draw Mode</b>
+          <div class="vp-row"><button data-draw="shaded" class="on">Shaded</button><button data-draw="wireframe">Wireframe</button><button data-draw="solid">Solid</button><button data-draw="unlit">Unlit</button></div>
+          <label><input type="checkbox" id="vp-lighting" checked> Scene Lighting</label>
+        </div>
+      </div>
+      <div id="cam-preview" title="Camera Preview — góc nhìn từ điểm xuất hiện (như Game View)"><div id="cam-preview-label">📷 Camera Preview</div></div>
+      <div id="vp-stats">FPS 60 • Tris 0 • Obj 0</div>
+      <div id="measure-label"></div>
     </div>
     <div class="panel right collapsed" id="panel-right">
       <h3>INSPECTOR <button id="btn-hide-right" title="Thu gọn (Ctrl+2)">›</button></h3>
@@ -493,8 +557,10 @@ function buildStatic(){
   if(groundMesh){ scene.remove(groundMesh); groundMesh.geometry.dispose(); }
   if(gridHelper) scene.remove(gridHelper);
   const size=mapData.mapSize;
-  groundMesh=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.MeshLambertMaterial({color:mapData.ground}));
-  groundMesh.rotation.x=-Math.PI/2; groundMesh.receiveShadow=true; groundMesh.name='__ground'; scene.add(groundMesh);
+  const gg=new THREE.PlaneGeometry(size,size,48,48); gg.rotateX(-Math.PI/2);
+  groundMesh=new THREE.Mesh(gg,new THREE.MeshLambertMaterial({color:mapData.ground}));
+  groundMesh.receiveShadow=true; groundMesh.name='__ground'; scene.add(groundMesh);
+  applyTerrainHeights();
   gridHelper=new THREE.GridHelper(size,size,0x64748b,0x475569); gridHelper.position.y=0.02; gridHelper.visible=$('opt-grid').checked; scene.add(gridHelper);
   const oldPlaza=scene.getObjectByName('__plaza'); if(oldPlaza) scene.remove(oldPlaza);
   const plaza=new THREE.Group();
@@ -578,13 +644,17 @@ function rebuildObjects(){
   objGroup=new THREE.Group(); objGroup.name='__mapObjects'; scene.add(objGroup);
   meshToObj.clear();
   mapData.objects.forEach(o=>{ if(o.hidden) return; const mesh=buildObjectMesh(o); objGroup.add(mesh); mesh.traverse(ch=>meshToObj.set(ch,o)); });
-  applyShadeMode(); refreshHierarchy(); refreshInspector(); updateStats();
+  applyDrawMode(typeof currentDraw!=='undefined'?currentDraw:'shaded'); refreshHierarchy(); refreshInspector(); updateStats(); rebuildOverlays();
+  /* Giữ lựa chọn sau khi rebuild (Play/Stop, Undo, Import): gắn lại gizmo cho vật đang chọn */
+  if(selectedId){ const o=mapData.objects.find(x=>x.id===selectedId); if(o&&!o.locked){ const mesh=findMeshById(selectedId); if(mesh){ transformControl.attach(mesh); transformControl.setMode(gizmoMode==='hand'?'translate':gizmoMode==='rect'?'scale':gizmoMode); } } }
 }
 function applyShadeMode(){
   if(!objGroup) return;
   const wire = shadeMode!=='shaded';
   objGroup.traverse(ch=>{ if(ch.isMesh&&ch.material){ ch.material.wireframe = shadeMode==='wireframe' ? true : (shadeMode==='shaded-wire'); } });
   if(groundMesh) groundMesh.material.wireframe = shadeMode==='wireframe';
+  const plaza=scene.getObjectByName('__plaza');
+  if(plaza) plaza.traverse(ch=>{ if(ch.isMesh&&ch.material) ch.material.wireframe = shadeMode==='wireframe'; });
 }
 function updateCamera(){
   if(projMode==='persp'){
@@ -620,6 +690,7 @@ function bindNavigation(){
   el.addEventListener('pointermove',e=>{
     if(dragBtn<0) return;
     const dx=e.clientX-lastX, dy=e.clientY-lastY; lastX=e.clientX; lastY=e.clientY; moved+=Math.abs(dx)+Math.abs(dy);
+    if(lockView) return;
     if(transformControl.dragging) return;
     if(dragBtn===2 || (dragBtn===0 && altDown) || flyMode){ // Look Around / Orbit
       camTheta-=dx*0.008; camPhi=Math.max(0.15,Math.min(1.45,camPhi-dy*0.006)); updateCamera();
@@ -646,7 +717,7 @@ function setViewPreset(p){
   else if(p==='left'){ camPhi=1.35; camTheta=-Math.PI/2; camDist=30; }
   else if(p==='right'){ camPhi=1.35; camTheta=Math.PI/2; camDist=30; }
   else if(p==='iso'){ camPhi=0.95; camTheta=Math.PI/4; camDist=34; }
-  updateCamera(); clog('Camera: '+p);
+  updateCamera(); updateModeBadge(); clog('Camera: '+p);
 }
 function setProj(p){
   projMode=p;
@@ -654,7 +725,7 @@ function setProj(p){
   updateCamera(); updateModeBadge();
 }
 function setShade(m){
-  shadeMode=m; $('view-mode').value=m; applyShadeMode(); updateModeBadge(); clog('Shading: '+m);
+  applyDrawMode(m==='shaded-wire'?'shaded-wire':m); updateModeBadge(); clog('Shading: '+m);
 }
 function focusSelected(){
   const o=mapData.objects.find(x=>x.id===selectedId); if(!o){ toast('Chưa chọn vật nào'); return; }
@@ -690,7 +761,7 @@ function bindPick(){
     if(transformControl.dragging) return;
     const r=el.getBoundingClientRect();
     pointerV.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
-    raycaster.setFromCamera(pointerV,camera);
+    raycaster.setFromCamera(pointerV,getActiveCamera());
     const hits=raycaster.intersectObjects(objGroup.children,true);
     if(hits.length){ const o=meshToObj.get(hits[0].object); if(o) selectObject(o.locked?null:o.id); }
     else selectObject(null);
@@ -698,7 +769,7 @@ function bindPick(){
   el.addEventListener('dblclick',e=>{
     const r=el.getBoundingClientRect();
     pointerV.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
-    raycaster.setFromCamera(pointerV,camera);
+    raycaster.setFromCamera(pointerV,getActiveCamera());
     const hits=raycaster.intersectObjects(objGroup.children,true);
     if(hits.length){ const o=meshToObj.get(hits[0].object); if(o){ selectObject(o.id); focusSelected(); } }
   });
@@ -885,14 +956,14 @@ function setViewMode(v){
 function setPlay(state){
   playState=state;
   $('btn-play').classList.toggle('on',state==='playing'); $('btn-pause').classList.toggle('on',state==='paused');
-  if(state==='playing'){ if(!savedPositions) savedPositions=mapData.objects.map(o=>({id:o.id,x:o.x,z:o.z})); clog('▶ Play: xem thử animation quái di chuyển + hoa đào bay'); }
+  if(state==='playing'){ if(!savedPositions) savedPositions=mapData.objects.map(o=>({id:o.id,x:o.x,z:o.z})); if($('vp-maxplay')&&$('vp-maxplay').checked&&!document.body.classList.contains('maximized')) toggleMaximize(); setPreviewVisible(true); clog('▶ Play: xem thử animation quái di chuyển + hoa đào bay'); }
   else if(state==='paused'){ clog('⏸ Pause'); }
-  else { if(savedPositions){ savedPositions.forEach(s=>{ const o=mapData.objects.find(x=>x.id===s.id); if(o){o.x=s.x;o.z=s.z;} }); savedPositions=null; rebuildObjects(); } playT=0; clog('⏹ Stop: reset về vị trí đã lưu'); }
+  else { if(savedPositions){ savedPositions.forEach(s=>{ const o=mapData.objects.find(x=>x.id===s.id); if(o){o.x=s.x;o.z=s.z;} }); savedPositions=null; rebuildObjects(); } playT=0; if(viewMode3D!=='game') setPreviewVisible(false); clog('⏹ Stop: reset về vị trí đã lưu'); }
 }
 function setGameView(on){
   viewMode3D=on?'game':'scene';
   $('view-scene').classList.toggle('on',!on); $('view-game').classList.toggle('on',on);
-  if(on){ const p=mapData.playerStart||{x:0,z:0}; camTarget.set(p.x,0,p.z); camDist=14; camPhi=1.15; camTheta=Math.PI; updateCamera(); setPlay('playing'); }
+  if(on){ const p=mapData.playerStart||{x:0,z:0}; camTarget.set(p.x,0,p.z); camDist=14; camPhi=1.15; camTheta=Math.PI; updateCamera(); setPreviewVisible(true); setPlay('playing'); }
   else { setPlay('stopped'); frameAll(); }
   updateModeBadge();
 }
@@ -1091,12 +1162,14 @@ function animate(){
   if(playState==='playing'){
     playT+=0.016;
     mapData.objects.forEach((o,i)=>{ const mesh=findMeshById(o.id); if(!mesh) return;
-      if(o.type==='monster'||o.type==='monster_wood'){ mesh.position.x=o.x+Math.sin(playT*0.7+i)*0.6; mesh.position.y=Math.abs(Math.sin(playT*3+i))*0.08; }
+      if(o.type==='monster'||o.type==='monster_wood'){ mesh.position.x=o.x+Math.sin(playT*0.7+i)*1.2; mesh.position.y=Math.abs(Math.sin(playT*3+i))*0.15; }
       if(o.type==='player_start'){ mesh.rotation.y+=0.005; } });
     if(blossomPts){ blossomPts.rotation.y+=0.0006; const p=blossomPts.geometry.attributes.position; for(let i=0;i<p.count;i++){ let y=p.getY(i)-0.008; if(y<0) y=16; p.setY(i,y); } p.needsUpdate=true; }
   }
   if(transformControl.object) transformControl.update();
-  renderer.render(scene,camera); updateStats();
+  updateSelectionOutline();
+  renderScene(); renderPreview(); updateStats();
+  if($('vp-stats').style.display==='block') $('vp-stats').textContent='FPS '+$('st-fps').textContent+' • Tris '+$('st-verts').textContent+' • Obj '+mapData.objects.length+' • '+(splitMode>1?'Split '+splitMode+' • '+activeView:'Single')+' • '+(flyMode?'Fly ON':'Fly OFF');
   if(pixiApp&&$('view2d').style.display==='block'){ const n=performance.now(); if(!animate._pl||n-animate._pl>250){ animate._pl=n; drawPixi(); } }
 }
 /* ================= 13. MENUS + UI WIRING + INIT ================= */
@@ -1208,6 +1281,19 @@ function wireUI(){
       else if(e.key==='2'){ e.preventDefault(); togglePanel('right'); }
       return;
     }
+    if(flyMode&&['w','a','s','d','q','e'].includes(e.key.toLowerCase())){ e.preventDefault();
+      const sp=camSpeed*(e.shiftKey?2.5:1)*0.35;
+      const fwd=new THREE.Vector3(); camera.getWorldDirection(fwd); fwd.y=0; fwd.normalize();
+      const right=new THREE.Vector3().crossVectors(fwd,new THREE.Vector3(0,1,0)).normalize();
+      const k=e.key.toLowerCase();
+      if(k==='w') camTarget.addScaledVector(fwd,sp);
+      if(k==='s') camTarget.addScaledVector(fwd,-sp);
+      if(k==='a') camTarget.addScaledVector(right,-sp);
+      if(k==='d') camTarget.addScaledVector(right,sp);
+      if(k==='e') camTarget.y+=sp;
+      if(k==='q') camTarget.y=Math.max(0.5,camTarget.y-sp);
+      updateCamera(); return;
+    }
     if(e.key==='q'||e.key==='Q') setTool('hand');
     else if(e.key==='w'||e.key==='W') setTool('translate');
     else if(e.key==='e'||e.key==='E') setTool('rotate');
@@ -1217,11 +1303,243 @@ function wireUI(){
     else if(e.key==='F2') doMenuAction('rename');
     else if(e.key==='Delete'&&selectedId) deleteSelected();
     else if(e.key==='Escape') selectObject(null);
-    else if(flyMode&&['w','a','s','d'].includes(e.key.toLowerCase())){ /* fly: WASD di chuyển target */ }
   });
 }
+/* ================= 14. VIEWPORT EXPANSION — Unity Scene View tối đa =================
+   Split View 1/2/4 • Fly Mode • Overlays (labels/bounds/colliders/axes/outline)
+   • Draw modes (Shaded/Wireframe/Solid/Unlit) • Lighting (sun/sky/fog/shadows)
+   • Measure • Terrain Brush • Camera Preview PiP • Maximize on Play */
+let splitMode=1, activeView='persp', lockView=false, camSpeed=6;
+let topCam=null, frontCam=null, rightCam=null;
+let labelsGroup=null, boundsGroup=null, colliderGroup=null, axesGroup=null, outlineHelper=null;
+let measureActive=false, measurePoints=[], measureLine=null;
+let brushMode='off', brushSize=4, brushStr=0.3;
+let previewRenderer=null, previewCam=null;
+function getActiveCamera(){
+  if(splitMode===1) return camera;
+  if(activeView==='top') return topCam;
+  if(activeView==='front') return frontCam;
+  if(activeView==='right') return rightCam;
+  return camera;
+}
+function makeOrthoCam(){ const c=new THREE.OrthographicCamera(-20,20,12,-12,0.1,300); return c; }
+function updateViewCams(){
+  if(!topCam){ topCam=makeOrthoCam(); frontCam=makeOrthoCam(); rightCam=makeOrthoCam(); }
+  const w=$('viewport').clientWidth||800, h=$('viewport').clientHeight||600;
+  const s=camDist/2.2;
+  [[topCam,w/2,h/2],[frontCam,w/2,h/2],[rightCam,w/2,h/2]].forEach(([c,cw,ch])=>{
+    const a=cw/Math.max(1,ch); c.left=-s*a; c.right=s*a; c.top=s; c.bottom=-s; c.updateProjectionMatrix();
+  });
+  topCam.position.set(camTarget.x,camTarget.y+camDist,camTarget.z); topCam.up.set(0,0,-1); topCam.lookAt(camTarget); topCam.up.set(0,1,0);
+  frontCam.position.set(camTarget.x,camTarget.y,camTarget.z+camDist); frontCam.lookAt(camTarget);
+  rightCam.position.set(camTarget.x+camDist,camTarget.y,camTarget.z); rightCam.lookAt(camTarget);
+}
+function quadrantAt(clientX,clientY){
+  const r=renderer.domElement.getBoundingClientRect();
+  const x=(clientX-r.left)/r.width, y=(clientY-r.top)/r.height;
+  if(splitMode===2) return x<0.5?'persp':'top';
+  if(splitMode===4) return (y<0.5?(x<0.5?'persp':'top'):(x<0.5?'front':'right'));
+  return 'persp';
+}
+function renderScene(){
+  const w=$('viewport').clientWidth, h=$('viewport').clientHeight; if(!w||!h) return;
+  updateViewCams();
+  if(splitMode===1){
+    renderer.setScissorTest(false); renderer.setViewport(0,0,w,h); renderer.render(scene,camera); return;
+  }
+  renderer.setScissorTest(true);
+  const views = splitMode===2
+    ? [{cam:camera,x:0,y:0,w:w/2,h:h},{cam:topCam,x:w/2,y:0,w:w/2,h:h}]
+    : [{cam:camera,x:0,y:h/2,w:w/2,h:h/2},{cam:topCam,x:w/2,y:h/2,w:w/2,h:h/2},
+       {cam:frontCam,x:0,y:0,w:w/2,h:h/2},{cam:rightCam,x:w/2,y:0,w:w/2,h:h/2}];
+  views.forEach(v=>{
+    renderer.setViewport(v.x,v.y,v.w,v.h); renderer.setScissor(v.x,v.y,v.w,v.h);
+    renderer.render(scene,v.cam);
+  });
+}
+function setSplit(n){
+  splitMode=n;
+  document.querySelectorAll('[data-split]').forEach(b=>b.classList.toggle('on',parseInt(b.dataset.split)===n));
+  activeView='persp'; onResize(); clog('Split View: '+n+' view'+(n>1?'s':''),'ok');
+}
+/* --- Overlays --- */
+function makeTextSprite(text){
+  const cv=document.createElement('canvas'); cv.width=256; cv.height=56;
+  const ctx=cv.getContext('2d'); ctx.fillStyle='rgba(2,6,23,0.75)'; ctx.fillRect(0,0,256,56);
+  ctx.fillStyle='#fff'; ctx.font='bold 26px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(text.slice(0,22),128,28);
+  const tex=new THREE.CanvasTexture(cv); const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));
+  sp.scale.set(4.4,0.96,1); return sp;
+}
+function rebuildOverlays(){
+  [labelsGroup,boundsGroup,colliderGroup,axesGroup].forEach(g=>{ if(g){ scene.remove(g); } });
+  labelsGroup=new THREE.Group(); boundsGroup=new THREE.Group(); colliderGroup=new THREE.Group(); axesGroup=new THREE.Group();
+  if($('ov-labels')&&$('ov-labels').checked){
+    mapData.objects.forEach(o=>{ if(o.hidden) return; const sp=makeTextSprite(o.name); sp.position.set(o.x,2.6*(o.scale||1)+0.6,o.z); labelsGroup.add(sp); });
+  }
+  if($('ov-bounds')&&$('ov-bounds').checked){
+    objGroup.children.forEach(m=>{ const h=new THREE.BoxHelper(m,0xfacc15); boundsGroup.add(h); });
+  }
+  if($('ov-collider')&&$('ov-collider').checked){
+    objGroup.children.forEach(m=>{ const b=new THREE.Box3().setFromObject(m); const h=new THREE.Box3Helper(b,0x22c55e); colliderGroup.add(h); });
+  }
+  if(!$('ov-axes')||$('ov-axes').checked){
+    const ax=(dir,col)=>{ const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0.05,0),dir]); axesGroup.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:col}))); };
+    ax(new THREE.Vector3(12,0.05,0),0xef4444); ax(new THREE.Vector3(0,12,0),0x22c55e); ax(new THREE.Vector3(0,0.05,12),0x3b82f6);
+  }
+  scene.add(labelsGroup); scene.add(boundsGroup); scene.add(colliderGroup); scene.add(axesGroup);
+}
+function updateSelectionOutline(){
+  if(outlineHelper){ scene.remove(outlineHelper); outlineHelper=null; }
+  if(!$('ov-outline')||!$('ov-outline').checked) return;
+  if(!selectedId) return;
+  const mesh=findMeshById(selectedId); if(!mesh) return;
+  outlineHelper=new THREE.BoxHelper(mesh,0xf59e0b); scene.add(outlineHelper);
+}
+/* --- Draw modes: Shaded / Wireframe / Solid / Unlit --- */
+let currentDraw='shaded';
+function applyDrawMode(mode){
+  currentDraw=mode;
+  shadeMode = mode==='wireframe'?'wireframe':(mode==='solid'||mode==='unlit')?'solid':'shaded';
+  if(!objGroup) return;
+  const swap=(ch)=>{
+    if(!ch.isMesh||!ch.material) return;
+    if(!ch.userData.origMat) ch.userData.origMat=ch.material;
+    if(mode==='unlit'){ if(ch.material!==ch.userData.unlitMat){ if(!ch.userData.unlitMat) ch.userData.unlitMat=new THREE.MeshBasicMaterial({color:ch.userData.origMat.color?ch.userData.origMat.color.getHex():0xffffff}); ch.material=ch.userData.unlitMat; } }
+    else if(mode==='solid'){ if(ch.material!==ch.userData.solidMat){ if(!ch.userData.solidMat) ch.userData.solidMat=new THREE.MeshLambertMaterial({color:ch.userData.origMat.color?ch.userData.origMat.color.getHex():0xcccccc}); ch.material=ch.userData.solidMat; } }
+    else ch.material=ch.userData.origMat;
+    ch.material.wireframe = (mode==='wireframe'||mode==='shaded-wire');
+  };
+  objGroup.traverse(swap);
+  if(groundMesh) groundMesh.material.wireframe = (mode==='wireframe'||mode==='shaded-wire');
+  const plaza=scene.getObjectByName('__plaza'); if(plaza) plaza.traverse(ch=>{ if(ch.isMesh) ch.material.wireframe=(mode==='wireframe'||mode==='shaded-wire'); });
+  document.querySelectorAll('[data-draw]').forEach(b=>b.classList.toggle('on',b.dataset.draw===mode));
+  $('view-mode').value = mode==='wireframe'?'wireframe':(mode==='shaded-wire'?'shaded-wire':'shaded');
+  updateModeBadge();
+}
+/* --- Lighting / Sky --- */
+function applySun(){
+  const a=(parseFloat($('vp-sun').value)||45)*Math.PI/180;
+  dirLight.position.set(Math.cos(a)*30,25,Math.sin(a)*30);
+  dirLight.intensity=parseFloat($('vp-sun-i').value)||1;
+  $('vp-sun-v').textContent=$('vp-sun').value+'°'; $('vp-sun-i-v').textContent=(parseFloat($('vp-sun-i').value)||1).toFixed(1);
+}
+function applySky(preset){
+  document.querySelectorAll('[data-sky]').forEach(b=>b.classList.toggle('on',b.dataset.sky===preset));
+  if(preset==='sunset'){ scene.background=new THREE.Color(0x7c2d12); hemiLight.intensity=0.55; dirLight.color.setHex(0xffb36b); }
+  else if(preset==='night'){ scene.background=new THREE.Color(0x0b1020); hemiLight.intensity=0.25; dirLight.color.setHex(0x93c5fd); dirLight.intensity=0.5; }
+  else if(preset==='foggy'){ scene.background=new THREE.Color(0x64748b); hemiLight.intensity=0.7; dirLight.color.setHex(0xffffff); if(scene.fog) scene.fog.density=0.012; $('vp-fog').value=0.012; $('vp-fog-v').textContent='0.012'; }
+  else { scene.background=new THREE.Color(0x20242c); hemiLight.intensity=0.9; dirLight.color.setHex(0xfff7ed); dirLight.intensity=parseFloat($('vp-sun-i').value)||1; }
+  clog('Sky: '+preset);
+}
+/* --- Measure --- */
+function measureAddPoint(p){
+  measurePoints.push(p);
+  if(measurePoints.length===2){
+    const [a,b]=measurePoints; const d=Math.hypot(b.x-a.x,b.z-a.z);
+    if(measureLine) scene.remove(measureLine);
+    const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a.x,0.15,a.z),new THREE.Vector3(b.x,0.15,b.z)]);
+    measureLine=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xf59e0b})); scene.add(measureLine);
+    $('vp-measure-out').textContent='Khoảng cách: '+d.toFixed(2)+' m';
+    const mid={x:(a.x+b.x)/2,z:(a.z+b.z)/2};
+    const v=new THREE.Vector3(mid.x,0.3,mid.z).project(camera);
+    const el=$('measure-label'); el.style.display='block';
+    el.style.left=((v.x*0.5+0.5)*$('viewport').clientWidth)+'px'; el.style.top=((-v.y*0.5+0.5)*$('viewport').clientHeight)+'px';
+    el.textContent='📏 '+d.toFixed(2)+' m';
+    clog('Measure: '+d.toFixed(2)+' m','ok');
+  } else if(measurePoints.length>2){ measurePoints=[p]; if(measureLine){ scene.remove(measureLine); measureLine=null; } $('measure-label').style.display='none'; $('vp-measure-out').textContent='Điểm 1 đã đặt — bấm điểm 2.'; }
+  else $('vp-measure-out').textContent='Điểm 1 đã đặt — bấm điểm 2.';
+}
+/* --- Terrain Brush --- */
+function terrainKey(x,z){ return Math.round(x)+','+Math.round(z); }
+function applyTerrainHeights(){
+  if(!groundMesh) return;
+  const t=mapData.terrain||{}; const pos=groundMesh.geometry.attributes.position;
+  for(let i=0;i<pos.count;i++){ const x=pos.getX(i), z=pos.getZ(i); pos.setY(i,t[terrainKey(x,z)]||0); }
+  pos.needsUpdate=true; groundMesh.geometry.computeVertexNormals();
+}
+function terrainBrushAt(point){
+  if(brushMode==='off'||!groundMesh) return;
+  const t=mapData.terrain=mapData.terrain||{};
+  const pos=groundMesh.geometry.attributes.position;
+  let changed=false;
+  for(let i=0;i<pos.count;i++){
+    const x=pos.getX(i), z=pos.getZ(i); const d=Math.hypot(x-point.x,z-point.z);
+    if(d>brushSize) continue;
+    const fall=1-(d/brushSize)*(d/brushSize); const k=terrainKey(x,z);
+    const cur=t[k]||0; let nv=cur;
+    if(brushMode==='raise') nv=cur+brushStr*fall;
+    else if(brushMode==='lower') nv=cur-brushStr*fall;
+    else if(brushMode==='flatten') nv=cur+(0-cur)*0.3*fall;
+    else if(brushMode==='smooth'){ /* smooth: kéo về trung bình các đỉnh lân cận */ nv=cur*0.7; }
+    nv=Math.max(-3,Math.min(3,nv));
+    if(Math.abs(nv)<0.01) delete t[k]; else t[k]=Math.round(nv*100)/100;
+    pos.setY(i,t[k]||0); changed=true;
+  }
+  if(changed){ pos.needsUpdate=true; groundMesh.geometry.computeVertexNormals(); }
+}
+/* --- Camera Preview PiP --- */
+function renderPreview(){
+  const pv=$('cam-preview'); if(!pv||pv.style.display!=='block') return;
+  if(!previewRenderer){ previewRenderer=new THREE.WebGLRenderer({antialias:true}); previewRenderer.setSize(220,124); previewRenderer.shadowMap.enabled=true; pv.appendChild(previewRenderer.domElement); previewCam=new THREE.PerspectiveCamera(50,220/124,0.1,300); }
+  const p=mapData.playerStart||{x:0,z:0};
+  previewCam.position.set(p.x,2.6,p.z+7); previewCam.lookAt(p.x,1.2,p.z);
+  previewRenderer.render(scene,previewCam);
+}
+function setPreviewVisible(v){ $('cam-preview').style.display=v?'block':'none'; }
+/* --- Viewport panel wiring --- */
+function wireViewportPanel(){
+  $('vp-panel-btn').onclick=()=>{ const p=$('vp-panel'); p.style.display=p.style.display==='block'?'none':'block'; };
+  $('vp-panel-close').onclick=()=>{ $('vp-panel').style.display='none'; };
+  document.querySelectorAll('[data-split]').forEach(b=>b.onclick=()=>setSplit(parseInt(b.dataset.split)));
+  $('vp-fly').onclick=()=>{ flyMode=!flyMode; $('vp-fly').textContent=flyMode?'✈ Fly: ON (WASD + Q/E)':'✈ Fly Mode (Shift+F)'; $('vp-fly').classList.toggle('on',flyMode); toast(flyMode?'Fly Mode ON — WASD di chuyển, Q/E lên/xuống':'Fly Mode OFF'); };
+  $('vp-lock').onclick=()=>{ lockView=!lockView; $('vp-lock').textContent=lockView?'🔒 Lock View: ON':'🔓 Lock View'; };
+  $('vp-speed').oninput=e=>{ camSpeed=parseInt(e.target.value); $('vp-speed-v').textContent=camSpeed; };
+  $('vp-fov').oninput=e=>{ perspCam.fov=parseInt(e.target.value); perspCam.updateProjectionMatrix(); $('vp-fov-v').textContent=e.target.value+'°'; };
+  $('vp-maxplay').onchange=e=>{ clog('Maximize on Play: '+(e.target.checked?'ON':'OFF')); };
+  $('vp-sun').oninput=()=>applySun(); $('vp-sun-i').oninput=()=>applySun();
+  $('vp-fog').oninput=e=>{ if(scene.fog) scene.fog.density=parseFloat(e.target.value); $('vp-fog-v').textContent=parseFloat(e.target.value).toFixed(3); };
+  document.querySelectorAll('[data-sky]').forEach(b=>b.onclick=()=>applySky(b.dataset.sky));
+  $('vp-shadow').onchange=e=>{ dirLight.castShadow=e.target.checked; renderer.shadowMap.enabled=e.target.checked; };
+  $('vp-lighting').onchange=e=>{ hemiLight.visible=e.target.checked; dirLight.visible=e.target.checked; };
+  ['ov-labels','ov-bounds','ov-collider','ov-axes','ov-outline'].forEach(id=>$(id).onchange=()=>rebuildOverlays());
+  $('ov-stats').onchange=e=>{ $('vp-stats').style.display=e.target.checked?'block':'none'; };
+  $('vp-measure').onclick=()=>{ measureActive=!measureActive; $('vp-measure').classList.toggle('on',measureActive); toast(measureActive?'Measure ON — bấm 2 điểm trên mặt đất':'Measure OFF'); };
+  $('vp-measure-clear').onclick=()=>{ measurePoints=[]; if(measureLine){ scene.remove(measureLine); measureLine=null; } $('measure-label').style.display='none'; $('vp-measure-out').textContent='Đã xóa phép đo.'; };
+  document.querySelectorAll('[data-brush]').forEach(b=>b.onclick=()=>{
+    brushMode=b.dataset.brush; document.querySelectorAll('[data-brush]').forEach(x=>x.classList.toggle('on',x===b));
+    toast(brushMode==='off'?'Terrain Brush OFF':'Terrain Brush: '+brushMode+' — quét lên mặt đất');
+  });
+  $('vp-brush-size').oninput=e=>{ brushSize=parseInt(e.target.value); $('vp-brush-size-v').textContent=brushSize+'m'; };
+  $('vp-brush-str').oninput=e=>{ brushStr=parseFloat(e.target.value); $('vp-brush-str-v').textContent=brushStr.toFixed(2); };
+  document.querySelectorAll('[data-draw]').forEach(b=>b.onclick=()=>applyDrawMode(b.dataset.draw));
+  /* Ground picking: Measure + Terrain Brush (khi bật, chuột trái làm việc đó thay vì chọn) */
+  renderer.domElement.addEventListener('pointerdown',e=>{
+    if(e.button!==0) return;
+    if(splitMode>1) activeView=quadrantAt(e.clientX,e.clientY);
+    if(measureActive||brushMode!=='off'){
+      const r=renderer.domElement.getBoundingClientRect();
+      pointerV.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+      raycaster.setFromCamera(pointerV,getActiveCamera());
+      const hits=raycaster.intersectObject(groundMesh);
+      if(hits.length){
+        const p=hits[0].point;
+        if(measureActive) measureAddPoint({x:p.x,z:p.z});
+        if(brushMode!=='off'){ terrainBrushAt(p); renderer.domElement.dataset.brushing='1'; }
+      }
+    }
+  });
+  renderer.domElement.addEventListener('pointermove',e=>{
+    if(renderer.domElement.dataset.brushing!=='1') return;
+    const r=renderer.domElement.getBoundingClientRect();
+    pointerV.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+    raycaster.setFromCamera(pointerV,getActiveCamera());
+    const hits=raycaster.intersectObject(groundMesh);
+    if(hits.length) terrainBrushAt(hits[0].point);
+  });
+  renderer.domElement.addEventListener('pointerup',()=>{ renderer.domElement.dataset.brushing=''; });
+}
 async function init(){
-  buildAssetGrid(); wireUI(); initThree(); restoreLayout(); updateUndoButtons(); setTool('translate');
+  buildAssetGrid(); wireUI(); initThree(); wireViewportPanel(); restoreLayout(); updateUndoButtons(); setTool('translate');
   const fromURL=loadMapFromURL();
   if(!fromURL){
     const hadLocal=loadMapFromStorage();
